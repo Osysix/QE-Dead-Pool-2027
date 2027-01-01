@@ -1256,7 +1256,6 @@
       const standings = [...playerStats].sort((a, b) => {
         if (b.score !== a.score) return b.score - a.score;
         if (b.hits !== a.hits) return b.hits - a.hits;
-        if (b.uniqueCount !== a.uniqueCount) return b.uniqueCount - a.uniqueCount;
         return 0;
       });
 
@@ -1266,8 +1265,7 @@
           const prev = standings[i - 1];
           const isTie =
             row.score === prev.score &&
-            row.hits === prev.hits &&
-            row.uniqueCount === prev.uniqueCount;
+            row.hits === prev.hits;
           if (!isTie) currentRank = i + 1;
         }
         row.rank = currentRank;
@@ -1470,7 +1468,7 @@
             </table>
           </div>
         </div>
-        <p class="table-footnote">Tie-breakers: Score &rarr; Hits &rarr; Unique picks.</p>
+        <p class="table-footnote">Tie-breakers: Score &rarr; Hits.</p>
 
         <div class="section-block">
           <div class="section-header">
