@@ -316,6 +316,26 @@
       -webkit-overflow-scrolling: touch;
     }
 
+    @media (max-width: 480px) {
+      .standings-table th,
+      .standings-table td {
+        padding: 11px 8px;
+        font-size: 12px;
+      }
+
+      .standings-table .rank-column {
+        width: 44px;
+      }
+
+      .standings-table .picks-column,
+      .standings-table .unique-column,
+      .standings-table .shared-column,
+      .standings-table .split-column,
+      .standings-table .bonus-column {
+        display: none;
+      }
+    }
+
     table {
       width: 100%;
       border-collapse: collapse;
@@ -1383,19 +1403,19 @@
           const sharedPct = 100 - uniquePct;
           return `
             <tr class="row-clickable" data-jump-player="${escapeHtml(row.name)}">
-              <td><span class="rank-badge ${row.rank === 1 ? "is-first" : ""}">${row.rank}</span></td>
+              <td class="rank-column"><span class="rank-badge ${row.rank === 1 ? "is-first" : ""}">${row.rank}</span></td>
               <td class="player-cell-name">${escapeHtml(row.name)}</td>
-              <td class="num">${row.picksCount}</td>
-              <td class="num" style="color: var(--brass);">${row.uniqueCount}</td>
-              <td class="num" style="color: var(--slate);">${row.sharedCount}</td>
-              <td>
+              <td class="num picks-column">${row.picksCount}</td>
+              <td class="num unique-column" style="color: var(--brass);">${row.uniqueCount}</td>
+              <td class="num shared-column" style="color: var(--slate);">${row.sharedCount}</td>
+              <td class="split-column">
                 <div class="split-bar" title="${row.uniqueCount} unique (${Math.round(uniquePct)}%) \u00b7 ${row.sharedCount} shared (${Math.round(sharedPct)}%)">
                   <div class="split-unique" style="width:${uniquePct}%"></div>
                   <div class="split-shared" style="width:${sharedPct}%"></div>
                 </div>
               </td>
               <td class="num">${row.hits}</td>
-              <td class="num">${row.bonus > 0 ? "+" + row.bonus : "0"}</td>
+              <td class="num bonus-column">${row.bonus > 0 ? "+" + row.bonus : "0"}</td>
               <td class="num"><span class="score-cell ${row.score > 0 ? "has-pts" : ""}">${row.score}</span></td>
             </tr>`;
         })
@@ -1451,17 +1471,17 @@
       container.innerHTML = `
         <div class="panel-card">
           <div class="table-scroll">
-            <table>
+            <table class="standings-table">
               <thead>
                 <tr>
-                  <th style="width:72px;">Rank</th>
+                  <th class="rank-column">Rank</th>
                   <th>Player</th>
-                  <th class="num">Picks</th>
-                  <th class="num">Unique</th>
-                  <th class="num">Shared</th>
-                  <th style="width:120px;">Split</th>
+                  <th class="num picks-column">Picks</th>
+                  <th class="num unique-column">Unique</th>
+                  <th class="num shared-column">Shared</th>
+                  <th class="split-column" style="width:120px;">Split</th>
                   <th class="num">Hits</th>
-                  <th class="num">Bonus</th>
+                  <th class="num bonus-column">Bonus</th>
                   <th class="num">Score</th>
                 </tr>
               </thead>
